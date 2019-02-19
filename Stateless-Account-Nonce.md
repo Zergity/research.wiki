@@ -32,12 +32,12 @@ The idea is, before any transaction is sent from an account, the **nonce** has t
 So whichever transaction responsible for an account re-/creation, will initialize the new nonce to its digest. Subsequence incoming transactions do not change the receiving account nonce, only the first one that creates the state.
 
 ### coinbase
-One special case of the first received transaction is the ``coinbase`` transaction, which can be trivially handled by setting the new account nonce to the previous ``block digest``.
+One special case of the first received transaction is the ``coinbase`` transaction, which can be trivially handled by setting the new account nonce to ``Digest(PrevBlockHash | Address)``.
 
 ### zero-fee sidechain
 Sidechains can accept zero-fee transactions, which contract can be called by an external account without any balance. This case can be handled by either:
 1. Requiring an account to be created by an existing account sending a zero-amount transaction to it, or
-2. Supporting a special ``account creation`` transaction with no side effect and does not require a previous nonce. Much like the ``coinbase`` transaction, when this ``account creation`` transaction is confirmed, the new nonce will be initialized with the previous ``block digest``. Since this special transaction has no side effect (no fund transfer, no contract call), it can be replayed anytime on any chain without affecting the rightful owner of the account. Technically, this transaction can be defined by the protocol as a send-zero-to-self transaction, with 0 nonce and empty data.
+2. Supporting a special ``account creation`` transaction with no side effect and does not require a previous nonce. Much like the ``coinbase`` transaction, when this ``account creation`` transaction is confirmed, the new nonce will be initialized with ``Digest(PrevBlockHash | Address)``. Since this special transaction has no side effect (no fund transfer, no contract call), it can be replayed anytime on any chain without affecting the rightful owner of the account. Technically, this transaction can be defined by the protocol as a send-zero-to-self transaction, with 0 nonce and empty data.
 
 ## Account Eviction
 Account state can now be evicted and completely removed from the state trie when it reaches zero or (consensus-defined) dust balance. The account can be re-created anytime by the user, with the new valid **nonce** without knowledge of any historical state.
