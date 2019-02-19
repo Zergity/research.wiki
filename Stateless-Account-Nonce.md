@@ -14,7 +14,7 @@
 * Cross-chain replay attack proof without additional **ChainID** field.
 
 ## Proposal
-    if the account have no state (new or evicted)
+    if the account have no state (never created or evicted)
         Nonce = Digest(RecentBlock)
     otherwise
         Nonce = Digest(LastTransaction)
