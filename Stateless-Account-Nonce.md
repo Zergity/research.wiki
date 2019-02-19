@@ -41,5 +41,5 @@ Sidechains can accept zero-fee transactions, which contract can be called by an 
 ## Elimination of Chain and Shard ID
 With this **nonce** design, all transactions of the network will be *cryptographically linked together back to the genesis hash*. No two sidechains nor two shards will ever be the same without the complete replication of every single transaction. This prevents the signed transaction to be replayed on other chains/shards without including the target chain/shard IDs in the message.
 
-## Nonce Size
+## Nonce Digest Size
 Blockchain data digest is usually a 32 bytes hash to uniquely identify the data. With only 8 bytes of legacy **nonce**, it's expected to have much more collision. But the fact that this **nonce** is tied to its account, it only needs to be unique for each account, even across all sidechains and shards. So the legacy 8 bytes **nonce** will be more than enough to prevent any transaction digest collision for each account.
