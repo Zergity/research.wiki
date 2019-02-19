@@ -1,4 +1,4 @@
-# Evictable Account Nonce for Ethererum
+# Evictable Account Nonce for Ethereum
 
 ### Current properties of **Nonce** to preserve
 * Replay attack proof (a.k.a. can be used only once)
