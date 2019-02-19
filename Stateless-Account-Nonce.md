@@ -7,7 +7,7 @@
 
 ### Current properties of **Nonce** to preserve
 * Replay attack proof (a.k.a. can be used only once)
-* Chainable transactions (a.k.a. send many txs without waiting for the previous ones to be confirmed)
+* Chainable transactions (a.k.a. send many transactions without waiting for the previous ones to be confirmed)
 
 ### New properties can be archived
 * Re-creation of evicted accounts.
@@ -24,19 +24,19 @@ Account creation and re-creation should be handled indifferently since it is imp
 	if account not exist
 		Nonce = Digest(FirstReceivedTx)
 
-The idea is, before any transaction is sent from an account, the **nonce** has to be initialized by other historical stateless data, which could be the first received tx digest. This choice is very natural for Ethereum because before performing any transaction an account must either:
-* receive some fund so it can pay the tx fee, or
-* be created by a contract deploy tx.
+The idea is, before any transaction is sent from an account, the **nonce** has to be initialized by other historical stateless data, which could be the first received transaction digest. This choice is very natural for Ethereum because before performing any transaction an account must either:
+* receive some fund so it can pay the transaction fee, or
+* be created by a contract deploy transaction.
 
-So whichever transaction responsible for an account re-/creation, will initialize the new nonce to its digest. Subsequence incoming txs do not change the receiving account nonce, only the first one that creates the state.
+So whichever transaction responsible for an account re-/creation, will initialize the new nonce to its digest. Subsequence incoming transactions do not change the receiving account nonce, only the first one that creates the state.
 
 ### coinbase
-One special case of the first received tx is the ``coinbase`` tx, which can be trivially handled by setting the new account nonce to the previous ``block digest``.
+One special case of the first received transaction is the ``coinbase`` transaction, which can be trivially handled by setting the new account nonce to the previous ``block digest``.
 
 ### zero-fee sidechain
 Sidechains can accept zero-fee transactions, which contract can be called by an external account without any balance. This case can be handled by either:
 1. Requiring an account to be created by an existing account sending a zero-amount transaction to it, or
-2. Supporting a special ``account creation`` transaction with no side effect and does not require a previous nonce. Much like the ``coinbase`` tx, when this ``account creation`` tx is confirmed, the new nonce will be initialized with the previous ``block digest``. Since this special tx has no side effect (no fund transfer, no contract call), it can be replayed anytime on any chain without affecting the rightful owner of the account. Technically, this tx can be defined by the protocol as a send-zero-to-self tx, with 0 nonce and empty data.
+2. Supporting a special ``account creation`` transaction with no side effect and does not require a previous nonce. Much like the ``coinbase`` transaction, when this ``account creation`` transaction is confirmed, the new nonce will be initialized with the previous ``block digest``. Since this special transaction has no side effect (no fund transfer, no contract call), it can be replayed anytime on any chain without affecting the rightful owner of the account. Technically, this transaction can be defined by the protocol as a send-zero-to-self transaction, with 0 nonce and empty data.
 
 ## Elimination of Chain and Shard ID
 With this **nonce** design, all transactions of the network will be *cryptographically linked together back to the genesis hash*. No two sidechains nor two shards will ever be the same without the complete replication of every single transaction. This prevents the signed transaction to be replayed on other chains/shards without including the target chain/shard IDs in the message.
