@@ -14,7 +14,8 @@
 * Any state machine blockchain.
 
 ## Nonce Proposal
-	Nonce = Digest(LastSentTx)
+	if account exists
+		Nonce = Digest(LastSentTx)
 
 The idea is making the **nonce** changed every time a transaction is confirmed, but depend only on (the digest of) the previous transaction data, so unconfirmed transactions can still be chained together. The nonce is then considered *stateless* since each transaction depends only on the previous one, without knowledge of any historical data before that.
 
