@@ -1,4 +1,4 @@
-# Proposal of Account Nonce for Evictable State
+# Stateless Account Nonce
 
 Apply to:
 * Both contract and non-contract accounts.
