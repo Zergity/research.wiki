@@ -38,6 +38,11 @@ Sidechains can accept zero-fee transactions, which contract can be called by an 
 1. Requiring an account to be created by an existing account sending a zero-amount transaction to it, or
 2. Supporting a special ``account creation`` transaction with no side effect and does not require a previous nonce. Much like the ``coinbase`` transaction, when this ``account creation`` transaction is confirmed, the new nonce will be initialized with the previous ``block digest``. Since this special transaction has no side effect (no fund transfer, no contract call), it can be replayed anytime on any chain without affecting the rightful owner of the account. Technically, this transaction can be defined by the protocol as a send-zero-to-self transaction, with 0 nonce and empty data.
 
+## Account Eviction
+Account state can now be evicted and completely removed from the state trie when it reaches zero or (consensus-defined) dust balance. The account can be re-created anytime by the user, with the new valid **nonce** without knowledge of any historical state.
+
+Evicting and recovering contract accounts take additional design change, which I will soon address in another research page.
+
 ## Elimination of Chain and Shard ID
 With this **nonce** design, all transactions of the network will be *cryptographically linked together back to the genesis hash*. No two sidechains nor two shards will ever be the same without the complete replication of every single transaction. This prevents the signed transaction to be replayed on other chains/shards without including the target chain/shard IDs in the message.
 
