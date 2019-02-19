@@ -1,10 +1,5 @@
 # Evictable Account Nonce for Ethererum
 
-### Apply to
-* Both contract and non-contract accounts.
-* New chain, hard-forkable and soft-forkable.
-* Any state machine blockchain.
-
 ### Current properties of **Nonce** to preserve
 * Replay attack proof (a.k.a. can be used only once)
 * Chainable transactions (a.k.a. send many transactions without waiting for the previous ones to be confirmed)
@@ -13,7 +8,12 @@
 * Re-creation of evicted accounts.
 * Cross-chain and cross-shard replay attack proof without additional **ChainID** or **ShardID** fields.
 
-## Proposal
+### Apply to
+* Both contract and non-contract accounts.
+* New chain, hard-forkable and soft-forkable.
+* Any state machine blockchain.
+
+## Nonce Proposal
 	Nonce = Digest(LastSentTx)
 
 The idea is making the **nonce** changed every time a transaction is confirmed, but depend only on (the digest of) the previous transaction data, so unconfirmed transactions can still be chained together. The nonce is then considered *stateless* since each transaction depends only on the previous one, without knowledge of any historical data before that.
