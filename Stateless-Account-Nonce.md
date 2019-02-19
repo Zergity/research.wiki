@@ -9,7 +9,7 @@
 * Replay attack proof (a.k.a. can be used only once)
 * Chainable transactions (a.k.a. send many transactions without waiting for the previous ones to be confirmed)
 
-### New properties can be archived
+### New properties can be achieved
 * Re-creation of evicted accounts.
 * Cross-chain and cross-shard replay attack proof without additional **ChainID** or **ShardID** fields.
 
