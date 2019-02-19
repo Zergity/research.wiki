@@ -1,4 +1,4 @@
-# Stateless Account Nonce
+# Evictable Account Nonce for State-Machine Blockchain
 
 Apply to:
 * Both contract and non-contract accounts.
