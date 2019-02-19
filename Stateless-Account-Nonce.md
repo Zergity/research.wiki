@@ -12,3 +12,9 @@
 ### New properties can be archived
 * Re-creation of evicted accounts.
 * Cross-chain replay attack proof without additional **ChainID** field.
+
+## Proposal
+    if the account have no state (new or evicted)
+        Nonce = Digest(RecentBlock)
+    otherwise
+        Nonce = Digest(LastTransaction)
